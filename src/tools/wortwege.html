@@ -229,6 +229,12 @@ fetch("../data/wortwege.json")
       c.addEventListener("click", () => renderWord(w.id));
       chips.append(c);
     }
+    const fromHash = () => {
+      const id = new URLSearchParams(location.hash.slice(1)).get("wort");
+      if (id && d.woerter.some((w) => w.id === id)) renderWord(id);
+    };
+    fromHash();
+    addEventListener("hashchange", fromHash);
   })
   .catch(() => {
     document.getElementById("info").replaceChildren(el("p", { class: "placeholder" }, "Daten konnten nicht geladen werden."));

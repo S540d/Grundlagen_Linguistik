@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "eleventy",
+    "test": "node scripts/validate-wortwege.mjs && eleventy",
     "serve": "eleventy --serve"
   },
   "repository": {

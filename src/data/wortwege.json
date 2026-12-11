@@ -1,0 +1,312 @@
+{
+  "meta": {
+    "version": 1,
+    "status": "Entwurf – alle Einträge unverifiziert (verifiziert: false), Prüfung gegen Quellen steht aus (Issue #20, Phase 0)",
+    "lizenz": "Selbst verfasst; keine Übernahme aus CC-BY-SA-Quellen (z. B. Wiktionary).",
+    "quellenkandidaten": [
+      "Kroonen, Etymological Dictionary of Proto-Germanic (Brill)",
+      "Kluge, Etymologisches Wörterbuch der deutschen Sprache",
+      "OED / Etymonline (Lizenz vor Nutzung im Wörterbuch-Kompass prüfen)"
+    ]
+  },
+  "straenge": [
+    {
+      "id": "de",
+      "name": "Deutsch",
+      "stufen": [
+        { "id": "wgm", "name": "Westgermanisch", "datierung": "ca. 1.–5. Jh." },
+        { "id": "ahd", "name": "Althochdeutsch", "datierung": "ca. 750–1050" },
+        { "id": "mhd", "name": "Mittelhochdeutsch", "datierung": "ca. 1050–1350" },
+        { "id": "nhd", "name": "Neuhochdeutsch", "datierung": "ab ca. 1350" }
+      ]
+    },
+    {
+      "id": "en",
+      "name": "Englisch",
+      "stufen": [
+        { "id": "wgm", "name": "Westgermanisch", "datierung": "ca. 1.–5. Jh." },
+        { "id": "afries", "name": "Anglofriesisch", "datierung": "ca. 5.–7. Jh.", "hinweis": "Zwischenstufe, in der Regel ohne eigene Einzelform" },
+        { "id": "ae", "name": "Altenglisch", "datierung": "ca. 450–1100" },
+        { "id": "me", "name": "Mittelenglisch", "datierung": "ca. 1100–1500" },
+        { "id": "ne", "name": "Neuenglisch", "datierung": "ab ca. 1500" }
+      ]
+    }
+  ],
+  "regeln": [
+    { "id": "grimm", "typ": "lautgesetz", "name": "1. Lautverschiebung (Grimm)", "kurz": "Idg. Verschlusslaute werden im Germanischen zu Reibelauten bzw. Tenues (p t k → f þ h).", "gilt": { "de": "ja", "en": "ja" }, "hinweis": "Gemeinsames Erbe, noch vor der Aufspaltung." },
+    { "id": "verner", "typ": "lautgesetz", "name": "Vernersches Gesetz", "kurz": "Stimmlose Reibelaute werden stimmhaft, wenn der Akzent nicht unmittelbar davor lag.", "gilt": { "de": "ja", "en": "ja" }, "hinweis": "Gemeinsames Erbe." },
+    { "id": "ablaut", "typ": "lautgesetz", "name": "Ablaut", "kurz": "Regelmäßiger Vokalwechsel in der Stammsilbe (singen – sang – gesungen).", "gilt": { "de": "ja", "en": "ja" }, "hinweis": "In beiden Sprachen erhalten, im Englischen stärker abgebaut." },
+    { "id": "i_umlaut", "typ": "lautgesetz", "name": "i-Umlaut", "kurz": "Vokal wird durch ein folgendes i/j der Endung angehoben oder fronted.", "gilt": { "de": "ja", "en": "teilweise" }, "hinweis": "Deutsch: bis heute produktiv (Maus – Mäuse). Englisch: nur Reste (foot – feet, mouse – mice)." },
+    { "id": "zweite_lv", "typ": "lautgesetz", "name": "2. (Hochdeutsche) Lautverschiebung", "kurz": "p t k → pf/ff, ts/ss, kx/ch; d → t.", "gilt": { "de": "ja", "en": "nein" }, "hinweis": "Nur im Hochdeutschen." },
+    { "id": "nasalschwund", "typ": "lautgesetz", "name": "Nasalschwund mit Ersatzdehnung (ingwäonisch)", "kurz": "Nasal vor Reibelaut schwindet, der Vokal wird gedehnt (*gans → gōs).", "gilt": { "de": "nein", "en": "ja" }, "hinweis": "Ingwäonisches Merkmal: Englisch, Friesisch, Niederdeutsch." },
+    { "id": "palatalisierung", "typ": "lautgesetz", "name": "Palatalisierung von k/g", "kurz": "k/g vor vorderen Vokalen werden zu tʃ bzw. j.", "gilt": { "de": "nein", "en": "ja" }, "hinweis": "Altenglisch/Anglofriesisch." },
+    { "id": "nhd_diphthongierung", "typ": "lautgesetz", "name": "Neuhochdeutsche Diphthongierung", "kurz": "ī ū iu → ei au eu.", "gilt": { "de": "ja", "en": "nein" }, "hinweis": "Parallel zur englischen Vokalverschiebung, unabhängig entstanden." },
+    { "id": "great_vowel_shift", "typ": "lautgesetz", "name": "Große Vokalverschiebung (Great Vowel Shift)", "kurz": "Lange Vokale werden angehoben, ī/ū diphthongiert.", "gilt": { "de": "nein", "en": "ja" }, "hinweis": "Ca. 1400–1700, unabhängig von der nhd. Diphthongierung." },
+    { "id": "flexionsabbau", "typ": "morphologie", "name": "Abbau der Flexion", "kurz": "Endungen und Kasusunterscheidungen schwinden.", "gilt": { "de": "teilweise", "en": "ja" }, "hinweis": "Deutsch: gering, Englisch: stark." },
+    { "id": "lehnwort_nordisch", "typ": "lehnwort", "name": "Lehnwort aus dem Altnordischen", "kurz": "Entlehnung durch Wikingersiedlung (they, sky).", "gilt": { "de": "nein", "en": "ja" }, "hinweis": "Massiv im Englischen." },
+    { "id": "lehnwort_normannisch", "typ": "lehnwort", "name": "Lehnwort aus dem (Anglo-)Normannischen", "kurz": "Entlehnung nach 1066 (pork neben pig).", "gilt": { "de": "teilweise", "en": "ja" }, "hinweis": "Deutsch: Französisch nur gering." },
+    { "id": "lehnwort_latein", "typ": "lehnwort", "name": "Lehnwort aus dem Lateinischen/Griechischen", "kurz": "Frühe Entlehnung über die Kirche (Kirche/church).", "gilt": { "de": "ja", "en": "ja" }, "hinweis": "" },
+    { "id": "bedeutungswandel", "typ": "bedeutung", "name": "Bedeutungswandel", "kurz": "Bedeutung verengt, erweitert oder verschiebt sich.", "gilt": { "de": "ja", "en": "ja" }, "hinweis": "Nicht lautlich; Beispiele: Tier/deer, Knecht/knight." }
+  ],
+  "woerter": [
+    {
+      "id": "vater", "urform": "*fadēr", "bedeutung": "Vater", "kategorie": "lautverschiebung", "verifiziert": false,
+      "gemeinsam": [{ "stufe": "wgm", "form": "*fader", "regeln": ["grimm", "verner"], "bedeutung": "Vater", "quelle": null }],
+      "straenge": {
+        "de": [
+          { "stufe": "ahd", "form": "fater", "regeln": ["zweite_lv"], "bedeutung": "Vater", "quelle": null },
+          { "stufe": "mhd", "form": "vater", "regeln": [], "bedeutung": "Vater", "quelle": null },
+          { "stufe": "nhd", "form": "Vater", "regeln": [], "bedeutung": "Vater", "quelle": null }
+        ],
+        "en": [
+          { "stufe": "ae", "form": "fæder", "regeln": [], "bedeutung": "Vater", "quelle": null },
+          { "stufe": "me", "form": "fader", "regeln": [], "bedeutung": "Vater", "quelle": null },
+          { "stufe": "ne", "form": "father", "regeln": [], "bedeutung": "Vater", "quelle": null }
+        ]
+      }
+    },
+    {
+      "id": "haus", "urform": "*hūsą", "bedeutung": "Haus", "kategorie": "parallele-entwicklung", "verifiziert": false,
+      "gemeinsam": [{ "stufe": "wgm", "form": "*hūs", "regeln": [], "bedeutung": "Haus", "quelle": null }],
+      "straenge": {
+        "de": [
+          { "stufe": "ahd", "form": "hūs", "regeln": [], "bedeutung": "Haus", "quelle": null },
+          { "stufe": "mhd", "form": "hūs", "regeln": [], "bedeutung": "Haus", "quelle": null },
+          { "stufe": "nhd", "form": "Haus", "regeln": ["nhd_diphthongierung"], "bedeutung": "Haus", "quelle": null }
+        ],
+        "en": [
+          { "stufe": "ae", "form": "hūs", "regeln": [], "bedeutung": "Haus", "quelle": null },
+          { "stufe": "me", "form": "hous", "regeln": [], "bedeutung": "Haus", "quelle": null },
+          { "stufe": "ne", "form": "house", "regeln": ["great_vowel_shift"], "bedeutung": "Haus", "quelle": null }
+        ]
+      }
+    },
+    {
+      "id": "maus", "urform": "*mūs", "bedeutung": "Maus", "kategorie": "parallele-entwicklung", "verifiziert": false,
+      "gemeinsam": [{ "stufe": "wgm", "form": "*mūs (Pl. *mūsiz)", "regeln": [], "bedeutung": "Maus", "quelle": null }],
+      "straenge": {
+        "de": [
+          { "stufe": "ahd", "form": "mūs (Pl. mūsi)", "regeln": [], "bedeutung": "Maus", "quelle": null },
+          { "stufe": "mhd", "form": "mūs (Pl. miuse)", "regeln": ["i_umlaut"], "bedeutung": "Maus", "quelle": null },
+          { "stufe": "nhd", "form": "Maus (Pl. Mäuse)", "regeln": ["nhd_diphthongierung"], "bedeutung": "Maus", "quelle": null }
+        ],
+        "en": [
+          { "stufe": "ae", "form": "mūs (Pl. mȳs)", "regeln": ["i_umlaut"], "bedeutung": "Maus", "quelle": null },
+          { "stufe": "me", "form": "mous (Pl. mis)", "regeln": [], "bedeutung": "Maus", "quelle": null },
+          { "stufe": "ne", "form": "mouse (Pl. mice)", "regeln": ["great_vowel_shift"], "bedeutung": "Maus", "quelle": null }
+        ]
+      }
+    },
+    {
+      "id": "wasser", "urform": "*watōr", "bedeutung": "Wasser", "kategorie": "zweite-lautverschiebung", "verifiziert": false,
+      "gemeinsam": [{ "stufe": "wgm", "form": "*watar", "regeln": [], "bedeutung": "Wasser", "quelle": null }],
+      "straenge": {
+        "de": [
+          { "stufe": "ahd", "form": "wazzar", "regeln": ["zweite_lv"], "bedeutung": "Wasser", "quelle": null },
+          { "stufe": "mhd", "form": "wazzer", "regeln": [], "bedeutung": "Wasser", "quelle": null },
+          { "stufe": "nhd", "form": "Wasser", "regeln": [], "bedeutung": "Wasser", "quelle": null }
+        ],
+        "en": [
+          { "stufe": "ae", "form": "wæter", "regeln": [], "bedeutung": "Wasser", "quelle": null },
+          { "stufe": "me", "form": "water", "regeln": [], "bedeutung": "Wasser", "quelle": null },
+          { "stufe": "ne", "form": "water", "regeln": [], "bedeutung": "Wasser", "quelle": null }
+        ]
+      }
+    },
+    {
+      "id": "gans", "urform": "*gans", "bedeutung": "Gans", "kategorie": "nur-englisch", "verifiziert": false,
+      "gemeinsam": [{ "stufe": "wgm", "form": "*gans", "regeln": [], "bedeutung": "Gans", "quelle": null }],
+      "straenge": {
+        "de": [
+          { "stufe": "ahd", "form": "gans", "regeln": [], "bedeutung": "Gans", "quelle": null },
+          { "stufe": "mhd", "form": "gans", "regeln": [], "bedeutung": "Gans", "quelle": null },
+          { "stufe": "nhd", "form": "Gans", "regeln": [], "bedeutung": "Gans", "quelle": null }
+        ],
+        "en": [
+          { "stufe": "ae", "form": "gōs", "regeln": ["nasalschwund"], "bedeutung": "Gans", "quelle": null },
+          { "stufe": "me", "form": "gos", "regeln": [], "bedeutung": "Gans", "quelle": null },
+          { "stufe": "ne", "form": "goose", "regeln": ["great_vowel_shift"], "bedeutung": "Gans", "quelle": null }
+        ]
+      }
+    },
+    {
+      "id": "fuenf", "urform": "*fimf", "bedeutung": "fünf", "kategorie": "nur-englisch", "verifiziert": false,
+      "gemeinsam": [{ "stufe": "wgm", "form": "*fimf", "regeln": [], "bedeutung": "fünf", "quelle": null }],
+      "straenge": {
+        "de": [
+          { "stufe": "ahd", "form": "fimf / funf", "regeln": [], "bedeutung": "fünf", "quelle": null },
+          { "stufe": "mhd", "form": "fünf", "regeln": [], "bedeutung": "fünf", "quelle": null },
+          { "stufe": "nhd", "form": "fünf", "regeln": [], "bedeutung": "fünf", "quelle": null }
+        ],
+        "en": [
+          { "stufe": "ae", "form": "fīf", "regeln": ["nasalschwund"], "bedeutung": "fünf", "quelle": null },
+          { "stufe": "me", "form": "fif", "regeln": [], "bedeutung": "fünf", "quelle": null },
+          { "stufe": "ne", "form": "five", "regeln": ["great_vowel_shift"], "bedeutung": "fünf", "quelle": null }
+        ]
+      }
+    },
+    {
+      "id": "uns", "urform": "*uns", "bedeutung": "uns", "kategorie": "nur-englisch", "verifiziert": false,
+      "gemeinsam": [{ "stufe": "wgm", "form": "*uns", "regeln": [], "bedeutung": "uns", "quelle": null }],
+      "straenge": {
+        "de": [
+          { "stufe": "ahd", "form": "uns", "regeln": [], "bedeutung": "uns", "quelle": null },
+          { "stufe": "mhd", "form": "uns", "regeln": [], "bedeutung": "uns", "quelle": null },
+          { "stufe": "nhd", "form": "uns", "regeln": [], "bedeutung": "uns", "quelle": null }
+        ],
+        "en": [
+          { "stufe": "ae", "form": "ūs", "regeln": ["nasalschwund"], "bedeutung": "uns", "quelle": null },
+          { "stufe": "me", "form": "us", "regeln": [], "bedeutung": "uns", "quelle": null },
+          { "stufe": "ne", "form": "us", "regeln": [], "bedeutung": "uns", "quelle": null }
+        ]
+      }
+    },
+    {
+      "id": "kirche", "urform": "*kirikǭ", "bedeutung": "Kirche", "kategorie": "nur-englisch", "verifiziert": false,
+      "hinweis": "Entlehnung (griech. kyriakón); genaue Vermittlungsroute und Urform prüfen.",
+      "gemeinsam": [{ "stufe": "wgm", "form": "*kirika", "regeln": ["lehnwort_latein"], "bedeutung": "Kirche", "quelle": null }],
+      "straenge": {
+        "de": [
+          { "stufe": "ahd", "form": "kirihha", "regeln": ["zweite_lv"], "bedeutung": "Kirche", "quelle": null },
+          { "stufe": "mhd", "form": "kirche", "regeln": [], "bedeutung": "Kirche", "quelle": null },
+          { "stufe": "nhd", "form": "Kirche", "regeln": [], "bedeutung": "Kirche", "quelle": null }
+        ],
+        "en": [
+          { "stufe": "ae", "form": "cirice [tʃ]", "regeln": ["palatalisierung"], "bedeutung": "Kirche", "quelle": null },
+          { "stufe": "me", "form": "chirche", "regeln": [], "bedeutung": "Kirche", "quelle": null },
+          { "stufe": "ne", "form": "church", "regeln": [], "bedeutung": "Kirche", "quelle": null }
+        ]
+      }
+    },
+    {
+      "id": "tag", "urform": "*dagaz", "bedeutung": "Tag", "kategorie": "nur-englisch", "verifiziert": false,
+      "gemeinsam": [{ "stufe": "wgm", "form": "*dag", "regeln": [], "bedeutung": "Tag", "quelle": null }],
+      "straenge": {
+        "de": [
+          { "stufe": "ahd", "form": "tag", "regeln": ["zweite_lv"], "bedeutung": "Tag", "quelle": null },
+          { "stufe": "mhd", "form": "tac", "regeln": [], "bedeutung": "Tag", "quelle": null },
+          { "stufe": "nhd", "form": "Tag", "regeln": [], "bedeutung": "Tag", "quelle": null }
+        ],
+        "en": [
+          { "stufe": "ae", "form": "dæġ", "regeln": ["palatalisierung"], "bedeutung": "Tag", "quelle": null },
+          { "stufe": "me", "form": "dai", "regeln": [], "bedeutung": "Tag", "quelle": null },
+          { "stufe": "ne", "form": "day", "regeln": [], "bedeutung": "Tag", "quelle": null }
+        ]
+      }
+    },
+    {
+      "id": "fuss", "urform": "*fōts", "bedeutung": "Fuß", "kategorie": "zweite-lautverschiebung", "verifiziert": false,
+      "gemeinsam": [{ "stufe": "wgm", "form": "*fōt (Pl. *fōtiz)", "regeln": [], "bedeutung": "Fuß", "quelle": null }],
+      "straenge": {
+        "de": [
+          { "stufe": "ahd", "form": "fuoz", "regeln": ["zweite_lv"], "bedeutung": "Fuß", "quelle": null },
+          { "stufe": "mhd", "form": "fuoz", "regeln": [], "bedeutung": "Fuß", "quelle": null },
+          { "stufe": "nhd", "form": "Fuß", "regeln": [], "bedeutung": "Fuß", "quelle": null }
+        ],
+        "en": [
+          { "stufe": "ae", "form": "fōt (Pl. fēt)", "regeln": ["i_umlaut"], "bedeutung": "Fuß", "quelle": null },
+          { "stufe": "me", "form": "fot (Pl. fet)", "regeln": [], "bedeutung": "Fuß", "quelle": null },
+          { "stufe": "ne", "form": "foot (Pl. feet)", "regeln": ["great_vowel_shift"], "bedeutung": "Fuß", "quelle": null }
+        ]
+      }
+    },
+    {
+      "id": "tier", "urform": "*deuzą", "bedeutung": "Tier", "kategorie": "bedeutungswandel", "verifiziert": false,
+      "gemeinsam": [{ "stufe": "wgm", "form": "*deuz", "regeln": [], "bedeutung": "Tier", "quelle": null }],
+      "straenge": {
+        "de": [
+          { "stufe": "ahd", "form": "tior", "regeln": ["zweite_lv"], "bedeutung": "wildes Tier", "quelle": null },
+          { "stufe": "mhd", "form": "tier", "regeln": [], "bedeutung": "Tier (allgemein)", "quelle": null },
+          { "stufe": "nhd", "form": "Tier", "regeln": [], "bedeutung": "Tier (allgemein)", "quelle": null }
+        ],
+        "en": [
+          { "stufe": "ae", "form": "dēor", "regeln": [], "bedeutung": "Tier (allgemein)", "quelle": null },
+          { "stufe": "me", "form": "der", "regeln": ["bedeutungswandel"], "bedeutung": "Tier, später Hirsch", "quelle": null },
+          { "stufe": "ne", "form": "deer", "regeln": ["great_vowel_shift", "bedeutungswandel"], "bedeutung": "Hirsch (Bedeutungsverengung)", "quelle": null }
+        ]
+      }
+    },
+    {
+      "id": "knecht", "urform": "*knehtaz (unsicher)", "bedeutung": "Knecht", "kategorie": "bedeutungswandel", "verifiziert": false,
+      "hinweis": "Urform und Verwandtschaft besonders prüfen.",
+      "gemeinsam": [{ "stufe": "wgm", "form": "*knecht (unsicher)", "regeln": [], "bedeutung": "Knabe, Diener", "quelle": null }],
+      "straenge": {
+        "de": [
+          { "stufe": "ahd", "form": "kneht", "regeln": [], "bedeutung": "Knabe, Diener", "quelle": null },
+          { "stufe": "mhd", "form": "knëht", "regeln": [], "bedeutung": "Diener, Krieger", "quelle": null },
+          { "stufe": "nhd", "form": "Knecht", "regeln": ["bedeutungswandel"], "bedeutung": "Landarbeiter, Diener", "quelle": null }
+        ],
+        "en": [
+          { "stufe": "ae", "form": "cniht", "regeln": [], "bedeutung": "Knabe, Diener", "quelle": null },
+          { "stufe": "me", "form": "knight", "regeln": ["bedeutungswandel"], "bedeutung": "Ritter", "quelle": null },
+          { "stufe": "ne", "form": "knight", "regeln": [], "bedeutung": "Ritter", "quelle": null }
+        ]
+      }
+    },
+    {
+      "id": "sterben", "urform": "*sterbaną", "bedeutung": "sterben", "kategorie": "bedeutungswandel", "verifiziert": false,
+      "gemeinsam": [{ "stufe": "wgm", "form": "*sterban", "regeln": [], "bedeutung": "sterben", "quelle": null }],
+      "straenge": {
+        "de": [
+          { "stufe": "ahd", "form": "sterban", "regeln": [], "bedeutung": "sterben", "quelle": null },
+          { "stufe": "mhd", "form": "sterben", "regeln": [], "bedeutung": "sterben", "quelle": null },
+          { "stufe": "nhd", "form": "sterben", "regeln": [], "bedeutung": "sterben", "quelle": null }
+        ],
+        "en": [
+          { "stufe": "ae", "form": "steorfan", "regeln": [], "bedeutung": "sterben", "quelle": null },
+          { "stufe": "me", "form": "sterven", "regeln": ["bedeutungswandel"], "bedeutung": "sterben, verhungern", "quelle": null },
+          { "stufe": "ne", "form": "starve", "regeln": ["bedeutungswandel"], "bedeutung": "verhungern", "quelle": null }
+        ]
+      }
+    },
+    {
+      "id": "zeit", "urform": "*tīdiz", "bedeutung": "Zeit", "kategorie": "bedeutungswandel", "verifiziert": false,
+      "gemeinsam": [{ "stufe": "wgm", "form": "*tīd", "regeln": [], "bedeutung": "Zeit(abschnitt)", "quelle": null }],
+      "straenge": {
+        "de": [
+          { "stufe": "ahd", "form": "zīt", "regeln": ["zweite_lv"], "bedeutung": "Zeit", "quelle": null },
+          { "stufe": "mhd", "form": "zīt", "regeln": [], "bedeutung": "Zeit", "quelle": null },
+          { "stufe": "nhd", "form": "Zeit", "regeln": ["nhd_diphthongierung"], "bedeutung": "Zeit", "quelle": null }
+        ],
+        "en": [
+          { "stufe": "ae", "form": "tīd", "regeln": [], "bedeutung": "Zeit(abschnitt)", "quelle": null },
+          { "stufe": "me", "form": "tide", "regeln": [], "bedeutung": "Zeit(abschnitt)", "quelle": null },
+          { "stufe": "ne", "form": "tide", "regeln": ["great_vowel_shift", "bedeutungswandel"], "bedeutung": "Gezeiten (Bedeutungsverengung)", "quelle": null }
+        ]
+      }
+    },
+    {
+      "id": "singen", "urform": "*singwaną", "bedeutung": "singen", "kategorie": "ablaut", "verifiziert": false,
+      "gemeinsam": [{ "stufe": "wgm", "form": "*singan", "regeln": ["ablaut"], "bedeutung": "singen (sang, gesungen)", "quelle": null }],
+      "straenge": {
+        "de": [
+          { "stufe": "ahd", "form": "singan – sang – gisungan", "regeln": ["ablaut"], "bedeutung": "singen", "quelle": null },
+          { "stufe": "mhd", "form": "singen – sanc – gesungen", "regeln": ["ablaut"], "bedeutung": "singen", "quelle": null },
+          { "stufe": "nhd", "form": "singen – sang – gesungen", "regeln": ["ablaut"], "bedeutung": "singen", "quelle": null }
+        ],
+        "en": [
+          { "stufe": "ae", "form": "singan – sang – sungen", "regeln": ["ablaut"], "bedeutung": "singen", "quelle": null },
+          { "stufe": "me", "form": "singen – sang – sungen", "regeln": ["ablaut"], "bedeutung": "singen", "quelle": null },
+          { "stufe": "ne", "form": "sing – sang – sung", "regeln": ["ablaut"], "bedeutung": "singen", "quelle": null }
+        ]
+      }
+    },
+    {
+      "id": "schwein", "urform": "*swīną", "bedeutung": "Schwein", "kategorie": "lehnwortschichten", "verifiziert": false,
+      "hinweis": "Englisch: pig hat andere Herkunft, pork stammt aus dem Altfranzösischen.",
+      "gemeinsam": [{ "stufe": "wgm", "form": "*swīn", "regeln": [], "bedeutung": "Schwein", "quelle": null }],
+      "straenge": {
+        "de": [
+          { "stufe": "ahd", "form": "swīn", "regeln": [], "bedeutung": "Schwein", "quelle": null },
+          { "stufe": "mhd", "form": "swīn", "regeln": [], "bedeutung": "Schwein", "quelle": null },
+          { "stufe": "nhd", "form": "Schwein", "regeln": ["nhd_diphthongierung"], "bedeutung": "Schwein", "quelle": null }
+        ],
+        "en": [
+          { "stufe": "ae", "form": "swīn", "regeln": [], "bedeutung": "Schwein", "quelle": null },
+          { "stufe": "me", "form": "swin", "regeln": [], "bedeutung": "Schwein", "quelle": null },
+          { "stufe": "ne", "form": "swine", "regeln": ["great_vowel_shift", "lehnwort_normannisch"], "bedeutung": "Schwein (gehoben); Fleisch: pork (frz. Lehnwort)", "quelle": null }
+        ]
+      }
+    }
+  ]
+}

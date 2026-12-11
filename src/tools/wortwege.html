@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wortwege: Urgermanisch → Deutsch / Englisch</title>
+<style>
+  :root{
+    --paper:#E7E1CE;
+    --paper-raised:#EFEADA;
+    --ink:#232F39;
+    --ink-soft:#57646E;
+    --ink-faint:#8A8F82;
+    --rust:#A0432B;
+    --rust-soft:#EADAD3;
+    --river:#2C6E7F;
+    --river-soft:#DCE9EA;
+    --line:#B9AF93;
+    --radius:10px;
+    --serif: Iowan Old Style, Palatino Linotype, Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--paper); color:var(--ink); font-family:var(--sans); line-height:1.5; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:560px; margin:0 auto; padding:22px 18px 60px;}
+  header{padding-bottom:18px; margin-bottom:18px; border-bottom:1px solid var(--line);}
+  header .kicker{font-size:0.8rem; color:var(--rust); margin:0 0 6px;}
+  h1{font-family:var(--serif); font-weight:600; font-size:clamp(1.4rem,6vw,1.8rem); margin:0 0 10px;}
+  header p{margin:0; color:var(--ink-soft); font-size:0.95rem;}
+
+  .note{font-size:0.82rem; color:var(--ink-soft); background:var(--river-soft); border-radius:8px; padding:10px 12px; margin-bottom:16px;}
+  .note strong{color:var(--river);}
+  .note.warn{background:var(--rust-soft);}
+  .note.warn strong{color:var(--rust);}
+
+  details.notation{background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:10px 14px; margin-bottom:18px; font-size:0.88rem;}
+  details.notation summary{cursor:pointer; font-weight:600;}
+  details.notation dl{margin:10px 0 6px; display:grid; grid-template-columns:auto 1fr; gap:4px 12px;}
+  details.notation dt{font-family:var(--serif); font-size:1.05rem; color:var(--rust);}
+  details.notation dd{margin:0; color:var(--ink-soft);}
+
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;}
+  .chip{font:inherit; font-size:0.9rem; padding:8px 12px; border:1px solid var(--line); border-radius:8px; cursor:pointer; background:var(--paper-raised); color:var(--ink);}
+  .chip[aria-pressed="true"]{background:var(--river); border-color:var(--river); color:#fff;}
+
+  .root{text-align:center; margin-bottom:6px;}
+  .root .label{font-size:0.72rem; text-transform:uppercase; letter-spacing:0.03em; color:var(--ink-faint);}
+  .root .form{font-family:var(--serif); font-size:1.7rem;}
+  .root .gloss{font-size:0.88rem; color:var(--ink-soft);}
+  .fork{display:flex; justify-content:center; align-items:flex-start; color:var(--line); font-size:1.4rem; line-height:1; margin:2px 0 8px;}
+
+  .strands{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;}
+  .strand h2{font-family:var(--serif); font-size:1rem; font-weight:600; margin:0 0 8px; text-align:center;}
+  .step{display:block; width:100%; text-align:left; font:inherit; background:var(--paper-raised); border:1px solid var(--line); border-radius:8px; padding:8px 10px; cursor:pointer; color:var(--ink);}
+  .step .stufe{display:block; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.02em; color:var(--ink-faint);}
+  .step .form{display:block; font-family:var(--serif); font-size:1.02rem; overflow-wrap:anywhere;}
+  .step.diverge{border-color:var(--rust); border-width:2px; background:var(--rust-soft);}
+  .step[aria-pressed="true"]{outline:3px solid var(--river); outline-offset:1px;}
+  .arrow{text-align:center; color:var(--line); line-height:1.1; font-size:0.9rem;}
+
+  .legend{display:flex; gap:14px; flex-wrap:wrap; font-size:0.78rem; color:var(--ink-soft); margin-bottom:12px;}
+  .legend span{display:flex; align-items:center; gap:5px;}
+  .sw{width:12px; height:12px; border-radius:3px; display:inline-block; border:1px solid var(--line); background:var(--paper-raised);}
+  .sw.div{border:2px solid var(--rust); background:var(--rust-soft);}
+
+  .info-box{background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); padding:14px; min-height:70px;}
+  .info-box .placeholder{font-size:0.88rem; color:var(--ink-faint); margin:0;}
+  .info-box .term{font-family:var(--serif); font-size:1.15rem; margin:0 0 2px;}
+  .info-box .meta{font-size:0.8rem; color:var(--ink-soft); margin:0 0 8px;}
+  .info-box .mean{font-size:0.9rem; margin:0 0 10px;}
+  .rule{border-top:1px solid var(--line); padding-top:8px; margin-top:8px; font-size:0.88rem;}
+  .rule .rname{font-weight:600;}
+  .rule .gilt{font-size:0.78rem; color:var(--ink-soft);}
+  .src{font-size:0.75rem; color:var(--ink-faint); margin:10px 0 0;}
+
+  footer{color:var(--ink-faint); font-size:0.8rem; border-top:1px solid var(--line); padding-top:16px; margin-top:30px;}
+  footer a, details.notation a{color:var(--river);}
+  @media (max-width:340px){ .strands{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="kicker">Modul 13</p>
+    <h1>Wortwege</h1>
+    <p>Ein Wort aus dem Urgermanischen, zwei Wege: Deutsch und Englisch. Tippe auf einen Schritt, um die wirkende Regel zu sehen.</p>
+  </header>
+
+  <div class="note warn">
+    <strong>Entwurf:</strong> Die Formen und Regelzuordnungen sind noch nicht gegen Quellen geprüft.
+  </div>
+
+  <details class="notation">
+    <summary>Notation: Was bedeuten die Zeichen?</summary>
+    <dl>
+      <dt>*</dt><dd>rekonstruierte, nicht belegte Form</dd>
+      <dt>ā ē ī ō ū</dt><dd>Längenstrich: langer Vokal</dd>
+      <dt>ą ǭ</dt><dd>nasalierter Vokal</dd>
+      <dt>þ</dt><dd>stimmloser Reibelaut [θ] wie in engl. <i>thin</i></dd>
+      <dt>ð</dt><dd>stimmhafter Reibelaut [ð] wie in engl. <i>this</i></dd>
+      <dt>æ</dt><dd>offener e-Laut [æ] (Altenglisch)</dd>
+      <dt>ġ</dt><dd>palatales g, gesprochen etwa [j] (Altenglisch)</dd>
+      <dt>ȳ</dt><dd>langes ü (Altenglisch)</dd>
+    </dl>
+    <a href="lautzeichen-tafel.html">→ Zur Lautzeichen-Tafel</a>
+  </details>
+
+  <div class="chips" id="chips" role="group" aria-label="Wort wählen"></div>
+
+  <div id="view" hidden>
+    <div class="root">
+      <div class="label">Urgermanisch</div>
+      <div class="form" id="rootForm"></div>
+      <div class="gloss" id="rootGloss"></div>
+    </div>
+    <div class="fork" aria-hidden="true">↙ ↘</div>
+
+    <div class="legend">
+      <span><span class="sw"></span>Schritt</span>
+      <span><span class="sw div"></span>Regel nur in diesem Strang</span>
+    </div>
+
+    <div class="strands" id="strands"></div>
+  </div>
+
+  <div class="info-box" id="info" aria-live="polite">
+    <p class="placeholder">Wähle ein Wort und tippe dann auf einen Schritt.</p>
+  </div>
+
+  <footer>
+    Modul 13 &middot; Daten selbst verfasst, Quellenangaben je Schritt folgen nach der Prüfung. Regel-Übersicht und Notation: <a href="lautzeichen-tafel.html">Lautzeichen-Tafel</a>.
+  </footer>
+
+</div>
+
+<script>
+const GILT = { ja: "gilt", teilweise: "gilt teilweise", nein: "gilt nicht" };
+let DATA, currentWord, selected;
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") e.className = v; else e.setAttribute(k, v);
+  }
+  for (const k of kids) e.append(k);
+  return e;
+}
+
+function ruleSet(word, strandId) {
+  const s = new Set();
+  for (const st of word.straenge[strandId]) st.regeln.forEach((r) => s.add(r));
+  return s;
+}
+
+function isDivergent(word, strandId, step) {
+  const other = DATA.straenge.map((s) => s.id).filter((id) => id !== strandId);
+  return step.regeln.some((r) => other.every((o) => !ruleSet(word, o).has(r)) && !word.gemeinsam.some((g) => g.regeln.includes(r)));
+}
+
+function stufeInfo(strandId, stufeId) {
+  const s = DATA.straenge.find((x) => x.id === strandId);
+  return s.stufen.find((x) => x.id === stufeId);
+}
+
+function showInfo(word, strandId, step, common) {
+  const info = document.getElementById("info");
+  const stufe = common ? DATA.straenge[0].stufen.find((x) => x.id === step.stufe) : stufeInfo(strandId, step.stufe);
+  const box = [
+    el("p", { class: "term" }, step.form),
+    el("p", { class: "meta" }, `${stufe.name} · ${stufe.datierung}`),
+    el("p", { class: "mean" }, `Bedeutung: ${step.bedeutung}`),
+  ];
+  if (!step.regeln.length) box.push(el("p", { class: "meta" }, "Keine besondere Regel auf diesem Schritt."));
+  for (const rid of step.regeln) {
+    const r = DATA.regeln.find((x) => x.id === rid);
+    const gilt = DATA.straenge.map((s) => `${s.name}: ${GILT[r.gilt[s.id]]}`).join(" · ");
+    box.push(el("div", { class: "rule" },
+      el("div", { class: "rname" }, r.name),
+      el("div", {}, r.kurz),
+      r.hinweis ? el("div", {}, r.hinweis) : "",
+      el("div", { class: "gilt" }, gilt)));
+  }
+  box.push(el("p", { class: "src" }, step.quelle ? `Quelle: ${step.quelle}` : "Quelle: noch nicht geprüft"));
+  if (word.hinweis) box.push(el("p", { class: "src" }, `Hinweis: ${word.hinweis}`));
+  info.replaceChildren(...box);
+}
+
+function stepButton(word, strandId, step, common) {
+  const stufe = common ? DATA.straenge[0].stufen.find((x) => x.id === step.stufe) : stufeInfo(strandId, step.stufe);
+  const diverge = !common && isDivergent(word, strandId, step);
+  const b = el("button", { type: "button", class: "step" + (diverge ? " diverge" : ""), "aria-pressed": "false" },
+    el("span", { class: "stufe" }, stufe.name), el("span", { class: "form" }, step.form));
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".step").forEach((x) => x.setAttribute("aria-pressed", "false"));
+    b.setAttribute("aria-pressed", "true");
+    showInfo(word, strandId, step, common);
+  });
+  return b;
+}
+
+function renderWord(id) {
+  const word = DATA.woerter.find((w) => w.id === id);
+  document.querySelectorAll("#chips .chip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.id === id)));
+  document.getElementById("view").hidden = false;
+  document.getElementById("rootForm").textContent = word.urform;
+  document.getElementById("rootGloss").textContent = `„${word.bedeutung}“`;
+  const cols = DATA.straenge.map((s) => {
+    const col = el("div", { class: "strand" }, el("h2", {}, s.name));
+    const steps = [...word.gemeinsam.map((st) => [st, true]), ...word.straenge[s.id].map((st) => [st, false])];
+    steps.forEach(([st, common], i) => {
+      if (i) col.append(el("div", { class: "arrow", "aria-hidden": "true" }, "↓"));
+      col.append(stepButton(word, s.id, st, common));
+    });
+    return col;
+  });
+  document.getElementById("strands").replaceChildren(...cols);
+  document.getElementById("info").replaceChildren(el("p", { class: "placeholder" }, "Tippe auf einen Schritt für Regel und Erklärung."));
+}
+
+fetch("../data/wortwege.json")
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then((d) => {
+    DATA = d;
+    const chips = document.getElementById("chips");
+    for (const w of d.woerter) {
+      const c = el("button", { type: "button", class: "chip", "aria-pressed": "false", "data-id": w.id }, w.bedeutung);
+      c.addEventListener("click", () => renderWord(w.id));
+      chips.append(c);
+    }
+    const fromHash = () => {
+      const id = new URLSearchParams(location.hash.slice(1)).get("wort");
+      if (id && d.woerter.some((w) => w.id === id)) renderWord(id);
+    };
+    fromHash();
+    addEventListener("hashchange", fromHash);
+  })
+  .catch(() => {
+    document.getElementById("info").replaceChildren(el("p", { class: "placeholder" }, "Daten konnten nicht geladen werden."));
+  });
+</script>
+</body>
+</html>

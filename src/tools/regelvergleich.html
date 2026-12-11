@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regelvergleich: Deutsch / Englisch</title>
+<style>
+  :root{
+    --paper:#E7E1CE;
+    --paper-raised:#EFEADA;
+    --ink:#232F39;
+    --ink-soft:#57646E;
+    --ink-faint:#8A8F82;
+    --rust:#A0432B;
+    --rust-soft:#EADAD3;
+    --river:#2C6E7F;
+    --river-soft:#DCE9EA;
+    --line:#B9AF93;
+    --radius:10px;
+    --serif: Iowan Old Style, Palatino Linotype, Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--paper); color:var(--ink); font-family:var(--sans); line-height:1.5; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:560px; margin:0 auto; padding:22px 18px 60px;}
+  header{padding-bottom:18px; margin-bottom:18px; border-bottom:1px solid var(--line);}
+  header .kicker{font-size:0.8rem; color:var(--rust); margin:0 0 6px;}
+  h1{font-family:var(--serif); font-weight:600; font-size:clamp(1.4rem,6vw,1.8rem); margin:0 0 10px;}
+  header p{margin:0; color:var(--ink-soft); font-size:0.95rem;}
+  .note{font-size:0.82rem; color:var(--ink-soft); background:var(--rust-soft); border-radius:8px; padding:10px 12px; margin-bottom:16px;}
+  .note strong{color:var(--rust);}
+
+  .filters{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
+  .chip{font:inherit; font-size:0.85rem; padding:6px 11px; border:1px solid var(--line); border-radius:8px; cursor:pointer; background:var(--paper-raised); color:var(--ink);}
+  .chip[aria-pressed="true"]{background:var(--river); border-color:var(--river); color:#fff;}
+
+  .matrix{display:grid; grid-template-columns:1fr 1fr; gap:8px 10px; align-items:start;}
+  .colhead{font-family:var(--serif); font-weight:600; text-align:center; padding:4px 0; position:sticky; top:0; background:var(--paper); z-index:1;}
+  .rulehead{grid-column:1 / -1; margin-top:10px;}
+  .rulehead .rname{font-family:var(--serif); font-size:1rem; font-weight:600;}
+  .rulehead .rkurz{font-size:0.82rem; color:var(--ink-soft);}
+  .cell{background:var(--paper-raised); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:0.85rem;}
+  .badge{display:inline-block; font-size:0.78rem; font-weight:600; padding:1px 8px; border-radius:20px; background:var(--river-soft); color:var(--river);}
+  .cell.teilweise .badge{background:#F0E3B8; color:#7A5A12;}
+  .cell.nein{background:transparent; border-style:dashed;}
+  .cell.nein .badge{background:transparent; color:var(--ink-faint); padding-left:0;}
+  .cell.nurhier{border-color:var(--rust); border-width:2px;}
+  .cell.nurhier .badge{background:var(--rust-soft); color:var(--rust);}
+  .words{display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;}
+  .words a{font-family:var(--serif); font-size:0.9rem; color:var(--river); text-decoration:none; border-bottom:1px solid var(--river);}
+  .none{display:block; margin-top:6px; font-size:0.78rem; color:var(--ink-faint);}
+  .hint{display:block; margin-top:6px; font-size:0.78rem; color:var(--ink-soft);}
+
+  footer{color:var(--ink-faint); font-size:0.8rem; border-top:1px solid var(--line); padding-top:16px; margin-top:30px;}
+  footer a{color:var(--river);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="kicker">Modul 14</p>
+    <h1>Regelvergleich</h1>
+    <p>Welche Lautgesetze und Wandelprozesse gelten im Deutschen, welche im Englischen? Die Wörter in den Zellen führen zu „Wortwege“.</p>
+  </header>
+
+  <div class="note">
+    <strong>Entwurf:</strong> Die Einordnung der Regeln ist noch nicht gegen Quellen geprüft.
+  </div>
+
+  <div class="filters" id="filters" role="group" aria-label="Regeltyp filtern"></div>
+  <div class="matrix" id="matrix"><p>Lade …</p></div>
+
+  <footer>
+    Modul 14 &middot; Wörter und Regeln stammen aus demselben Datensatz wie <a href="wortwege.html">Wortwege</a>.
+  </footer>
+
+</div>
+
+<script>
+const TYP = { all: "Alle", lautgesetz: "Lautgesetze", morphologie: "Flexion", lehnwort: "Lehnwörter", bedeutung: "Bedeutung" };
+const LABEL = { ja: "gilt", teilweise: "teilweise", nein: "gilt nicht" };
+let DATA, typ = "all";
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") e.className = v; else e.setAttribute(k, v);
+  }
+  for (const k of kids) e.append(k);
+  return e;
+}
+
+// Wörter, bei denen die Regel im jeweiligen Strang oder davor (gemeinsame Stufe) wirkt
+function wordsFor(ruleId, strandId) {
+  return DATA.woerter.filter((w) => stepFor(w, ruleId, strandId));
+}
+
+function stepFor(w, ruleId, strandId) {
+  return [...w.gemeinsam, ...w.straenge[strandId]].find((s) => s.regeln.includes(ruleId));
+}
+
+function cell(rule, strand) {
+  const val = rule.gilt[strand.id];
+  const others = DATA.straenge.filter((s) => s.id !== strand.id);
+  const nurHier = val !== "nein" && others.every((o) => rule.gilt[o.id] === "nein");
+  const c = el("div", { class: `cell ${val}${nurHier ? " nurhier" : ""}` },
+    el("span", { class: "badge" }, nurHier ? `nur hier · ${LABEL[val]}` : LABEL[val]));
+  if (val === "nein") return c;
+  const words = wordsFor(rule.id, strand.id);
+  if (!words.length) {
+    c.append(el("span", { class: "none" }, "noch kein Beispielwort"));
+  } else {
+    const box = el("div", { class: "words" });
+    for (const w of words) {
+      const step = stepFor(w, rule.id, strand.id);
+      box.append(el("a", { href: `wortwege.html#wort=${encodeURIComponent(w.id)}`, title: `${w.bedeutung}: ${step.form}` }, step.form));
+    }
+    c.append(box);
+  }
+  return c;
+}
+
+function render() {
+  const m = document.getElementById("matrix");
+  const parts = DATA.straenge.map((s) => el("div", { class: "colhead" }, s.name));
+  for (const r of DATA.regeln.filter((x) => typ === "all" || x.typ === typ)) {
+    parts.push(el("div", { class: "rulehead" }, el("div", { class: "rname" }, r.name), el("div", { class: "rkurz" }, r.kurz)));
+    for (const s of DATA.straenge) parts.push(cell(r, s));
+    if (r.hinweis) parts.push(el("div", { class: "rulehead hint" }, r.hinweis));
+  }
+  m.replaceChildren(...parts);
+  document.querySelectorAll("#filters .chip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.typ === typ)));
+}
+
+fetch("../data/wortwege.json")
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then((d) => {
+    DATA = d;
+    const f = document.getElementById("filters");
+    const typen = ["all", ...new Set(d.regeln.map((r) => r.typ))];
+    for (const t of typen) {
+      const b = el("button", { type: "button", class: "chip", "aria-pressed": "false", "data-typ": t }, TYP[t] || t);
+      b.addEventListener("click", () => { typ = t; render(); });
+      f.append(b);
+    }
+    render();
+  })
+  .catch(() => { document.getElementById("matrix").replaceChildren(el("p", {}, "Daten konnten nicht geladen werden.")); });
+</script>
+</body>
+</html>
